@@ -12,7 +12,7 @@ CyaSSL supports the C programming language as a primary interface. It also suppo
 ### Features
 * SSL version 3 and TLS versions 1, 1.1 and 1.2 (client and server)
 * Minimum size of 30-100 kB, depending on build options and operating environment
-* Runtime memory usage between 5-50 kB
+* Runtime memory usage between 3-36 kB (depending on buffer size)
 * DTLS support (client and server)
 * OpenSSL compatibility layer
 * MySQL integration
