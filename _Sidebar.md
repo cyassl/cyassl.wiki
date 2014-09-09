@@ -1,3 +1,5 @@
+![wolfSSL Logo](http://www.wolfssl.com/images/wolfssl_logo_100h.jpg)
+
 **Resources**
 
 [wolfSSL Website](http://www.wolfssl.com) <br/>
