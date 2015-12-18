@@ -1,15 +1,15 @@
 ## CyaSSL Embedded SSL Library
 
 ### What is it?
-The CyaSSL embedded SSL library is a lightweight SSL/TLS library written in ANSI standard C and targeted for embedded and RTOS environments - primarily because of its small size, speed, and feature set.  It is commonly used in standard operating environments as well because of its royalty free pricing and cross platform support.  CyaSSL supports industry standards up to the current TLS 1.2 level, is up to 20 times smaller than OpenSSL, and offers progressive ciphers such as HC-128, RABBIT, NTRU, ChaCha20, and Poly1305.  User benchmarking and feedback reports dramatically better performance when using CyaSSL over OpenSSL.
+The CyaSSL embedded SSL library is a lightweight SSL/TLS library written in ANSI standard C and targeted for embedded and RTOS environments - primarily because of its small size, speed, and feature set.  It is commonly used in standard operating environments as well because of its royalty free pricing and cross platform support.  CyaSSL supports industry standards up to the current TLS 1.2 level, is up to 20 times smaller than OpenSSL, and offers progressive ciphers such as ChaCha20, Curve25519, NTRU, and Blake2b.  User benchmarking and feedback reports dramatically better performance when using wolfSSL over OpenSSL.
 
 ### Ease of Use
-CyaSSL is built for maximum portability and is generally very easy to compile on new platforms.  Several abstraction layers (including operating system, Custom I/O, and Standard C library), a simple API, and an OpenSSL compatibility layer make it easier than ever to get working in your environment or on your platform.
+wolfSSL is built for maximum portability and is generally very easy to compile on new platforms.  Several abstraction layers (including operating system, Custom I/O, and Standard C library), a simple API, and an OpenSSL compatibility layer make it easier than ever to get working in your environment or on your platform.
 
 ### Language Support
-CyaSSL supports the C programming language as a primary interface. It also supports several other host languages, including Java, PHP, Perl, and Python (through a swig interface). If you have interest in using CyaSSL in another programming language that it does not currently support, please contact wolfSSL.
+wolfSSL supports the C programming language as a primary interface. It also supports several other host languages, including Java, C#, PHP, Perl, and Python (through a swig interface). If you have interest in using wolfSSL in another programming language that it does not currently support, please contact wolfSSL.
 
-For Java users, the [wolfSSL JNI](http://www.yassl.com/yaSSL/Products-wolfssljni.html) package has been designed to be used specifically with CyaSSL. This provides a JNI wrapper around CyaSSL to save Java developers time and effort.
+For Java users, the [wolfSSL JNI](https://www.wolfssl.com/wolfSSL/Products-wolfssljni.html) package has been designed to be used specifically with wolfSSL. This provides a JNI wrapper around wolfSSL to save Java developers time and effort.
 
 ### Features
 * SSL 3.0, TLS 1.0, 1.1 and 1.2 support (client and server)
@@ -19,11 +19,13 @@ For Java users, the [wolfSSL JNI](http://www.yassl.com/yaSSL/Products-wolfssljni
 * OpenSSL compatibility layer
 * OCSP and CRL support
 * Multiple Hashing Functions
-    - MD2, MD4, MD5, SHA-1, SHA-2, SHA-256, SHA-384, SHA-512, BLAKE2b, RIPEMD-160
+    - MD2, MD4, MD5, SHA-1, SHA-2, SHA-256, SHA-384, SHA-512, BLAKE2b, RIPEMD-160, Poly1305
 * Block and Stream Ciphers
-    - AES (CBC, CTR, GCM, CCM), Camellia, DES, 3DES, ARC4, RABBIT, HC-128
+    - AES (CBC, CTR, GCM, CCM), Camellia, DES, 3DES, ARC4, RABBIT, HC-128, ChaCha20, IDEA
 * Public Key Options
     - RSA, DSS DH, EDH, NTRU
+* Password-based Key Derivation
+    - HMAC, PBKDF2, PKCS#5
 * ECC Support
     - ECDH-ECDSA, ECDHE-ECDSA, ECDH-RSA, ECDHE-RSA
 * RSA Key Generation
@@ -43,9 +45,12 @@ For Java users, the [wolfSSL JNI](http://www.yassl.com/yaSSL/Products-wolfssljni
     - Maximum Fragment Length
     - Truncated HMAC
     - Supported Elliptic Curves
+    - ALPN
 * Certificate Manager
+* QSH (Quantum-Safe Handshake) Extension
+* SRP (Secure Remote Password)
 * Hardware Cryptography Support
-    - Intel AES-NI support
+    - Intel AES-NI support, AVX1/2
     - STM32F2/F4 hardware crypto support
     - Cavium NITROX support
     - Freescale CAU / mmCAU / SEC support
@@ -54,13 +59,15 @@ For Java users, the [wolfSSL JNI](http://www.yassl.com/yaSSL/Products-wolfssljni
 * IPv4 and IPv6 support
 * Abstraction Layers / User Callbacks
     - C Standard Library, Custom I/O, Memory hooks, Logging callbacks, User Atomic Record Layer Processing, Public Key
-* yaSSL Embedded Web Server support (see yasslEWS)
 * MySQL integration
+* Lighttpd, GoAhead, Mongoose web server support
+* stunnel support
+* OpenSSH support
 
 ### Supported Operating Systems
-Win32/64, Linux, Mac OS X, Solaris, ThreadX, VxWorks, FreeBSD, NetBSD, OpenBSD, embedded Linux, Haiku, OpenWRT, iPhone (iOS), Android, Nintendo Wii and Gamecube through DevKitPro, QNX, MontaVista, OpenCL, NonStop, TRON/ITRON/µITRON, Micrium's µC/OS, FreeRTOS, Freescale MQX, Nucleus, TinyOS, HP/UX, ARC MQX
+Win32/64, Linux, Mac OS X, Solaris, ThreadX, VxWorks, FreeBSD, NetBSD, OpenBSD, embedded Linux, Haiku, OpenWRT, iPhone (iOS), Android, Nintendo Wii and Gamecube through DevKitPro, QNX, MontaVista, OpenCL, NonStop, TRON/ITRON/µITRON, Micrium's µC/OS, FreeRTOS, Freescale MQX, Nucleus, TinyOS, HP/UX, ARC MQX, TI-RTOS
 
 ### Resources
-wolfSSL Website: [[http://www.wolfssl.com]] <br/>
-CyaSSL Manual: [[http://yassl.com/yaSSL/Docs-cyassl-manual-toc.html]] <br/>
-CyaSSL API Reference: [[http://yassl.com/yaSSL/Docs-cyassl-manual-17-cyassl-api-reference.html]]
+wolfSSL Website: [[https://www.wolfssl.com]] <br/>
+wolfSSL Manual: [[https://wolfssl.com/wolfSSL/Docs-wolfssl-manual-toc.html]] <br/>
+wolfSSL API Reference: [[https://wolfssl.com/wolfSSL/Docs-wolfssl-manual-17-wolfssl-api-reference.html]]
